@@ -71,11 +71,11 @@ def missingPicons():
 	del(pathsSplit)
 	print("Reading lamedb...")
 	f = open(lamedb, mode="r", encoding="UTF8", errors="ignore").readlines()
-	f = f[f.index("services\n")+1:-3]
+	f = f[f.index("services\n")+1:]
 	i = 0
 	done = []
 	zf = zipfile.ZipFile(outfile, mode='w', compression=zipfile.ZIP_DEFLATED)
-	while len(f) > 2:
+	while len(f) > 2 and f[0].strip() != "end":
 		ref = [x for x in f[0][:-1].split(':')]
 		name = f[1][:-1]
 		f = f[3:] # for next iteration
